@@ -1,0 +1,20 @@
+name: threads_scheduled_draft_persistence
+title: Threads Scheduled Draft Persistence
+description: Keep the exact draft text and links from a scheduled Threads routine intact until the user approves them, so the next run presents the saved copy instead of rebuilding it.
+category: Communication
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-f167ca7e-ac37-4a2b-8c88-fc70637c46db
+  - scheduler_job:threads-morning-news
+  measurement:
+    proxy_metric_id: scheduled_handoff_completeness
+    success_criterion: In the 14 days after install, no scheduled Threads morning or evening run reports that its full draft text or candidate links were lost from the prior run record, including loss through a concurrent overwrite, across at least 10 such runs. Fewer than 10 runs in the window is inconclusive rather than a pass.
+    window_days: 14
+  needs_review: false
+  rationale: The 2026-11-04 morning Threads run again lost its full draft, recovering only headlines, and attributed the loss to the morning save and a memo write overlapping and overwriting the daily log. The existing persistence skill did not forbid a shared daily log as the sole copy or require a read-back before the run ends, so this update adds a single-purpose draft file, write ordering, and read-back verification. The deterministic repeated-handoff-suppression candidates were rejected again because they carry zero recurring, validation, or replay failures, and the 19 terminal tool failures carry only tool names and call ids with no error detail.
+  review_after: 2026-11-18T08:24:48.776882+00:00
+  reviewed_at: 2026-11-04T08:24:48.776882+00:00
+  run_id: sirun_ac28de2620b64b7eb45dcc42e290e748

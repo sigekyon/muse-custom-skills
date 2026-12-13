@@ -1,0 +1,33 @@
+name: social_publishing_short_post_clarity
+title: Short Post Clarity Check
+description: Corrects the social publishing skill for short posts with a self-reply, so the body identifies its topic on its own within a short length budget, grounds its claim in a verified fact before stating an opinion, keeps separate events and unverified states distinct, checks a borrowed angle or phrase against the current topic before using it, pairs pointers, replaces jargon with plain wording, matches tone to the topic, confirms each item destination before publishing under bundled approvals, and hands manual paste text over in copyable form before approval.
+category: Communication
+include_in_prompt: true
+amends:
+  skill: social_publishing
+  reviewed_revision: 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-a891c54d-d48e-8e9b-f52a-eb771455031c
+  - message:60529572-6d49-4308-a0db-945ab88ecf01
+  - message:assistant-msg-01a25fcc-5339-7e63-9a71-d170a9f5892e
+  - message:b644a3bc-b571-44db-a460-0a32cb293788
+  - message:assistant-msg-f61badf1-039d-7447-46a0-1cb4bb0280c1
+  - message:e29ab056-2427-491b-810a-d864c07ec150
+  - message:assistant-msg-01a26245-7798-7ff5-9654-881eaa01ddbc
+  - message:assistant-msg-01a26368-c44d-79a7-b432-8b739cb630bb
+  - message:fa76382c-8bf6-4bb6-ba2a-1a6b616272a4
+  - message:assistant-msg-01a2636a-1d30-7ff4-a549-080d610fb954
+  - message:f0f8e564-6a48-4dcf-b48a-b76afd7fd00e
+  - /home/hatch/workspace/custom-skills/social_publishing_short_post_clarity/SKILL.md
+  measurement:
+    proxy_metric_id: short_post_transplant_correction_rate
+    success_criterion: In the 30 days after install, across at least 8 short post drafts that react to an announcement, release or decision or that apply a prior user viewpoint or phrase to a new topic, zero drafts draw a user correction asking what triggered the post, what angle it uses, or what context a borrowed phrase came from, and every such presentation leads the body with the triggering event fact and states the borrowed angle source with its grounding numbers for the current topic. Fewer than 8 such drafts in the window is inconclusive rather than a pass.
+    window_days: 30
+  needs_review: false
+  rationale: Three corrections in about 17 hours share one mechanism. A trend draft applied the user prior viewpoint about receiving services to childbirth costs without stating that source or its grounding numbers first, and the user asked what angle it was (message:60529572-6d49-4308-a0db-945ab88ecf01) before accepting the logic and asking for clearer wording (message:b644a3bc-b571-44db-a460-0a32cb293788). A WAG short post named the product but not the announcement that prompted it, and the user said the body did not show what triggered the post (message:e29ab056-2427-491b-810a-d864c07ec150). A Notion leak draft reused a key storage phrase from a different topic as its body claim, and the user asked what context it came from (message:fa76382c-8bf6-4bb6-ba2a-1a6b616272a4), after which the claim was rewritten around the current topic main mechanism (message:f0f8e564-6a48-4dcf-b48a-b76afd7fd00e). The current amendment requires actor, event and context in the opening lines but never states that naming the product or topic alone fails that check, and it has no step for stating the source of a borrowed viewpoint or checking a borrowed phrase against the current topic main mechanism. This update adds exactly those checks while preserving the length, cold read, fact, pointer, tone, destination and copyable handover gates.
+  review_after: 2027-01-10T08:46:07.805075+00:00
+  reviewed_at: 2026-12-11T08:46:07.805075+00:00
+  run_id: sirun_6b4cacaf595d484a8be435d2e3a4fdb4

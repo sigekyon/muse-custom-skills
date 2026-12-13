@@ -1,0 +1,25 @@
+name: shopping_negative_spec_check
+title: Shopping Negative Specification Check
+description: Corrects the shopping skill when a product must lack a feature, so silence on a product page is never presented as confirmed absence.
+category: Shopping
+include_in_prompt: true
+amends:
+  skill: shopping
+  reviewed_revision: 6ee78dabc1032b325c83bbce2d590a210194787f391a411303b3eec8168135ff
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - shopping base revision 6ee78dabc1032b325c83bbce2d590a210194787f391a411303b3eec8168135ff
+  - shopping_negative_spec_check revision 14a57f10fddff10b9fb53e81c8943b268922f670ea6cebc18298e7da5f9668f5
+  - /opt/muse/skills/shopping/SKILL.md
+  - /home/hatch/workspace/custom-skills/shopping_negative_spec_check/SKILL.md
+  measurement:
+    proxy_metric_id: shopping_negative_spec_accuracy
+    success_criterion: In the 30 days after install, every shopping consultation with a must-not-have requirement labels each candidate as confirmed, unconfirmed, or contradicted with its source basis, and zero candidates are claimed as confirmed absent on the basis of silence alone. Fewer than 3 such consultations in the window is inconclusive rather than a pass.
+    window_days: 30
+  needs_review: false
+  rationale: The inventory marks shopping_negative_spec_check needs_review because the base shopping skill moved from reviewed revision 57bd022e09c5f2c9e8b9c2fc0317ba00ec5f6cbbc6759b91a9b660f3907c6940 to current revision 6ee78dabc1032b325c83bbce2d590a210194787f391a411303b3eec8168135ff. Reading the current base at /opt/muse/skills/shopping/SKILL.md in full shows it still requires checking every constraint, never relaxing a required attribute, and filtering out results that miss a constraint, but it still defines no confirmed, unconfirmed, or contradicted evidence standard for a required absence and never treats page silence as non-evidence. The base neither absorbed nor conflicts with the amendment, so renewing only reviewed_revision to the current base revision closes the review with no behaviour change. No other proposal is made. The window was otherwise healthy, with zero failed cron runs, zero recurring, validation or replay failures, deterministic hypotheses limited to repeated handoff suppression, and 21 terminal tool failures carrying only tool names and call ids with no error detail to ground a mechanism. The two conversation-only corrections are already recorded in alignment and the related clarity amendment remains inside its measurement window.
+  review_after: 2027-01-11T08:24:47.089876+00:00
+  reviewed_at: 2026-12-12T08:24:47.089876+00:00
+  run_id: sirun_96e69e0024594e6f9e083a41b8934a8d

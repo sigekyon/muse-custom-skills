@@ -1,0 +1,24 @@
+name: unknown_contact_verification
+title: Verify an Unknown Caller, Sender, or Account Before Warning or Drafting
+description: Check an unknown phone number, sender, or near-identical social handle against its official listing or past history before calling it a scam or an impersonator, advising the user to ignore it, or drafting a reply to it.
+category: Privacy
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-11822d49-e5c8-4010-809f-498a558e43e7
+  - assistant-msg-9b2c3c9d-55e3-2bcd-633f-81c655fbbc01
+  - message:c4bda31d-6e16-4c0c-87c3-bac09483f34b
+  - message:a22c0006-27d4-4f50-a6f2-7f364605ac15
+  - message:19f78f58-d7ab-44cb-86cc-6b6c52275f22
+  - ~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  measurement:
+    proxy_metric_id: unknown_contact_verification_accuracy
+    success_criterion: In the 30 days after install, every unknown caller or sender question is checked against an official listing before any scam warning or ignore advice, and every near-identical handle or reply thread is verified from past history before any impersonator assertion or reply draft, and zero warnings, assertions, or drafts are issued without that check. Fewer than 3 such questions in the window is inconclusive rather than a pass.
+    window_days: 30
+  needs_review: false
+  rationale: Two same-day identity mix-ups were both corrected by the user. On 2026-11-21 the assistant said genuine @kamiyugyousei could be the impersonator half of a pair because a name alone cannot decide it, then corrected itself after the user asked for the record to be fixed, identifying the genuine account by a 2026-10-31 reply and follower count continuity against lookalike @kamiyugyouseii. On 2026-11-22 it drafted a reply to the @meta.ai exchange when the user meant the @musefm.lol short post. The existing skill covers only phone and sender checks against an official listing and gives no method for near-identical handles or for confirming which thread a reply belongs to, and social_publishing only identifies the account or Page for a post without verifying it. The update adds a history-based handle and thread check while keeping the phone and sender method unchanged.
+  review_after: 2026-12-22T08:28:34.174026+00:00
+  reviewed_at: 2026-11-22T08:28:34.174026+00:00
+  run_id: sirun_d60038314e62437c8c31dc75eb8ed11c

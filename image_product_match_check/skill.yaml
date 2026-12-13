@@ -1,0 +1,22 @@
+name: image_product_match_check
+title: Verify Edited Images and Product Photos Before Presenting
+description: Check an edited image against its source, a product photo against the exact product named, and a generated image of a known character against its reference, before presenting or registering either, and never present an edit that invents a part the source does not show. Also generate text panels under constraints that keep glyphs legible, transcribe each panel of a generated image and check its text, numbers, garbled glyphs, panel meaning and speech-bubble speaker and tail direction before presenting it, and repair garbled text by regeneration or whole-bubble redraw.
+category: Media
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:assistant-msg-86ed4406-2451-53f1-3354-157f779658e6
+  - message:aa008a4b-4f8c-403b-84f9-e7cc57acd270
+  - message:e1bda9d9-fc03-496b-8192-2e7ca452a8c4
+  - message:assistant-msg-01a25900-9d8b-7e8d-8d16-e99463456e71
+  measurement:
+    proxy_metric_id: image_text_and_semantics_accuracy
+    success_criterion: In the 30 days after install, zero generated text-bearing images presented as accurate or exact are rejected by the user for garbled or collapsed glyphs, and every such presentation follows a written panel transcription that matches the script, across at least 5 text-bearing images presented. Fewer than 5 such presentations in the window is inconclusive rather than a pass.
+    window_days: 30
+  needs_review: false
+  rationale: Episode 14 of the daily manga was presented with a character-exact text claim (message:assistant-msg-86ed4406-2451-53f1-3354-157f779658e6), and the user rejected it for severe garbling and asked for regeneration (message:aa008a4b-4f8c-403b-84f9-e7cc57acd270). The user then asked that quality not drop in later episodes (message:e1bda9d9-fc03-496b-8192-2e7ca452a8c4), and the assistant reported generation and inspection fixes filed for the routine (message:assistant-msg-01a25900-9d8b-7e8d-8d16-e99463456e71). The current skill at /home/hatch/workspace/custom-skills/image_product_match_check/SKILL.md already requires a panel transcription and forbids accuracy claims without a match, yet the claim still passed, and the skill carries no generation-side constraints on writing direction, bubble length or placement, no combined panel checklist, and no bounded repair path. This update adds those steps so garbling is prevented and caught before presentation, and so a failing panel is regenerated at most twice before its bubble is redrawn whole.
+  review_after: 2027-01-08T08:26:38.615675+00:00
+  reviewed_at: 2026-12-09T08:26:38.615675+00:00
+  run_id: sirun_95faec3a9e3c4908825d6748e2821f31

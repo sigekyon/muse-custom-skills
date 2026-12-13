@@ -1,0 +1,28 @@
+name: architecture_explanation_accuracy
+title: Architecture Explanation With Verified Names and Layers
+description: Explain or draw how a system is structured with verified entity names, ownership layers and one minimal flow diagram, for Muse, connected services, data stores and other multi-part systems.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:f4b09f88-2a23-4be5-af3d-a15a26885b26
+  - message:20a5caf1-cc24-43f7-adfa-c44a6f396e7b
+  - message:2a3ca041-f5c1-4cf0-8495-05eb51918e55
+  - message:c099e1d2-fbf8-49ea-8a20-11178e1c027d
+  - message:assistant-msg-922a6737-be15-4ff0-9cff-49e8fed6b9b3
+  - message:assistant-msg-4c6787f2-083c-da6d-9ead-3873bc4a88f8
+  - message:52787e28-ea07-4d55-b996-f7cf11247ef5
+  - message:125568d1-fe39-4d86-9a9f-b829999efaa5
+  - message:8a767b39-caf5-4578-88a6-dcd45b2a3418
+  - /opt/muse/skills/self-awareness/SKILL.md
+  measurement:
+    proxy_metric_id: architecture_label_accuracy
+    success_criterion: In the 30 days after install, every architecture explanation or diagram presented is preceded by name and ownership verification, zero are corrected by the user for a wrong entity name or wrong layering, and zero artifacts need label or layer fixes after presentation. Fewer than 3 architecture explanations or diagrams in the window is inconclusive rather than a pass.
+    window_days: 30
+  needs_review: false
+  rationale: On 2026-12-06 the assistant repeatedly labelled the agent layer Claude in architecture explanations and diagrams. The user probed the label (message:f4b09f88-2a23-4be5-af3d-a15a26885b26, message:20a5caf1-cc24-43f7-adfa-c44a6f396e7b), then corrected the notation to MUSE to Muse Spark (message:2a3ca041-f5c1-4cf0-8495-05eb51918e55) and said the wrong label had felt off (message:c099e1d2-fbf8-49ea-8a20-11178e1c027d). The error had already propagated into artifacts and cost 9 label fixes in the Zapier diagram (message:assistant-msg-922a6737-be15-4ff0-9cff-49e8fed6b9b3) and 33 in the org AI diagram (message:assistant-msg-4c6787f2-083c-da6d-9ead-3873bc4a88f8). A second error in the same session chained Muse, Muse Spark and Zapier in series, and the user corrected it to parallel parts under Muse because the connection is registered on the Muse side and the data store sits in the workspace (message:52787e28-ea07-4d55-b996-f7cf11247ef5). The user then cut the diagram set to one flow and placement figure, calling the rest noise (message:125568d1-fe39-4d86-9a9f-b829999efaa5, message:8a767b39-caf5-4578-88a6-dcd45b2a3418). The system skill self_awareness grounds self-referential answers in files but gives no method for verifying entity names against sources, separating ownership from use, drawing one minimal flow and placement diagram, or rechecking labels in a finished artifact, and skill search found no architecture diagram skill. This new skill adds exactly those steps so the errors are caught before the user sees the diagram.
+  review_after: 2027-01-05T08:55:37.357680+00:00
+  reviewed_at: 2026-12-06T08:55:37.357680+00:00
+  run_id: sirun_d1ff5102bcd842a89b5964b3fd731a58
